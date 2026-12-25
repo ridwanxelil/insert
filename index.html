@@ -35,14 +35,11 @@
   <div class="workbar-actions"><button id="workEarlier" class="quiet" title="Haberi yukarı taşı">↑ Yukarı</button><button id="workLater" class="quiet" title="Haberi aşağı taşı">↓ Aşağı</button><button id="archiveNewsBtn" class="quiet">Arşivle</button><button id="archiveListBtn" class="quiet">Arşiv (0)</button></div>
  </aside>
  <aside class="canvasbar" id="mobileCanvasPanel" aria-label="Şablonlar ve canvaslar">
-  <section class="template-shelf" aria-label="Grafik şablonları">
-   <div class="panelhead"><h2>Şablonlar</h2></div>
-   <div id="templateList" class="template-list"></div>
-  </section>
   <section class="order-panel" aria-label="Haberin canvasları">
    <div class="order-header"><div><h2>Canvaslar</h2><span id="canvasCount" class="muted">1 canvas</span></div></div>
    <button id="batchExport" class="primary">Tüm canvasları indir</button>
    <div id="canvasList" class="order-list" aria-label="Aktif haberin canvas sırası"></div>
+   <div id="templateList" class="add-canvas-row" aria-label="Yeni canvas ekle"></div>
   </section>
  </aside>
  <main class="center">
@@ -908,8 +905,8 @@ function paint(c,id,d,s,img=null,thumb=false){const W=2048,H=1152;c.clearRect(0,
 function render(){syncPhotoBounds();fitReduced=false;fitClipped=false;hitRegions=[];bandLayout=null;panelLayout=null;captureHits=true;paint(ctx,state.template,data(),style(),photoImage);captureHits=false;renderInline();$('#alphaLabel').textContent=current().kind==='alpha'?'Şeffaf video katmanı':style().studio?'Tam ekran · Stüdyo':'Düz arka plan';$('#fitStatus').textContent=fitClipped?'Metin alana sığmıyor; kısaltın':fitReduced?'Metin otomatik küçültüldü':'Metin otomatik sığdırılır';$('#fitStatus').classList.toggle('warn',fitReduced||fitClipped);updateLiveCheck();}
 function renderThumbnails(){for(const t of templates){const canvas=document.getElementById('thumb-'+t.id);if(!canvas)continue;const c=canvas.getContext('2d');c.save();c.scale(canvas.width/2048,canvas.height/1152);paint(c,t.id,samples.ku[t.id],effectiveStyle(t.id),null,true);c.restore();}}
 function renderTemplates(){
- $('#templateList').innerHTML=templates.map(t=>'<button class="template-card '+(state.template===t.id?'active':'')+'" data-template="'+t.id+'" title="Yeni '+esc(t.name)+' canvası ekle" aria-label="Yeni '+esc(t.name)+' canvası ekle"><canvas class="thumb" width="320" height="180" id="thumb-'+t.id+'"></canvas><b>'+esc(t.name)+' <span class="template-add" aria-hidden="true">＋</span></b><small>'+esc(t.desc)+'</small></button>').join('');
- $$('[data-template]').forEach(b=>b.onclick=()=>createCanvas(false,b.dataset.template));renderThumbnails();
+ $('#templateList').innerHTML=templates.map(t=>'<button type="button" class="new-work" data-template="'+t.id+'" title="Yeni '+esc(t.name)+' canvası ekle" aria-label="Yeni '+esc(t.name)+' canvası ekle">＋ '+esc(t.name)+'</button>').join('');
+ $$('[data-template]').forEach(b=>b.onclick=()=>createCanvas(false,b.dataset.template));
 }
 function loadImage(){
  const token=++imageLoadToken;photoImage=null;photoLoadError=false;const src=state.photos[state.template],status=$('#linkedPhotoState');
@@ -1754,9 +1751,10 @@ function reorderCanvas(from,to){const n=activeNews(),i=n.canvases.findIndex(c=>c
 function drawCanvasThumb(el,p,img=null){if(!el?.isConnected)return;const oldReduced=fitReduced,oldClipped=fitClipped,oldLang=drawLanguage;const c=el.getContext('2d');c.save();c.scale(el.width/2048,el.height/1152);drawLanguage=p.caseLocale;try{paint(c,p.template,p.content[p.template],p.styles[p.template],img,true);}finally{c.restore();drawLanguage=oldLang;fitReduced=oldReduced;fitClipped=oldClipped;}}
 function refreshActiveThumb(){const el=document.getElementById('canvas-thumb-'+activeCanvasId);if(el)drawCanvasThumb(el,state,photoImage);}
 function revealActiveCanvas(){const list=$('#canvasList'),card=list.querySelector?.('.order-card.active');if(!card)return;const top=card.offsetTop,bottom=top+card.offsetHeight;if(top<list.scrollTop)list.scrollTop=top;else if(bottom>list.scrollTop+list.clientHeight)list.scrollTop=Math.max(0,bottom-list.clientHeight);}
+const downloadIcon='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
 function renderCanvasList(){
  const n=activeNews(),list=$('#canvasList'),scroll=list.scrollTop;
- list.innerHTML=n.canvases.map((c,i)=>'<article class="order-card '+(c.id===activeCanvasId?'active':'')+'" data-canvas="'+esc(c.id)+'" draggable="true"><button class="order-preview" data-open-canvas="'+esc(c.id)+'" title="'+esc(canvasFilename(n,c,i))+'"><canvas id="canvas-thumb-'+esc(c.id)+'" width="320" height="180"></canvas><span class="order-number">'+canvasTypeNumber(n,c,i)+'</span><span class="drag-grip" title="Sürükleyerek sırala" aria-hidden="true">⠿</span></button><button class="order-info" data-open-canvas="'+esc(c.id)+'" title="'+esc(canvasFilename(n,c,i))+'" aria-label="'+esc(templateFor(c.project.template).name)+' '+canvasTypeNumber(n,c,i)+' canvasını aç"><span class="order-name">'+(templates.find(t=>t.id===c.project.template)?.name||'İnsert')+'</span></button><div class="order-actions"><button data-move-canvas="'+esc(c.id)+'" data-delta="-1" title="Yukarı taşı" aria-label="Yukarı taşı" '+(i===0?'disabled':'')+'>↑</button><button data-move-canvas="'+esc(c.id)+'" data-delta="1" title="Aşağı taşı" aria-label="Aşağı taşı" '+(i===n.canvases.length-1?'disabled':'')+'>↓</button><button data-copy-canvas="'+esc(c.id)+'" title="Çoğalt" aria-label="Çoğalt">⧉</button><button class="danger" data-remove-canvas="'+esc(c.id)+'" title="Sil" aria-label="Sil" '+(n.canvases.length===1?'disabled':'')+'>×</button></div><button type="button" class="canvas-card-download" data-download-canvas="'+esc(c.id)+'" title="'+esc(canvasFilename(n,c,i))+' indir" aria-label="'+esc(templateFor(c.project.template).name)+' '+canvasTypeNumber(n,c,i)+' canvasını indir">↓ İndir</button></article>').join('');
+ list.innerHTML=n.canvases.map((c,i)=>'<article class="order-card '+(c.id===activeCanvasId?'active':'')+'" data-canvas="'+esc(c.id)+'" draggable="true"><button class="order-info" data-open-canvas="'+esc(c.id)+'" title="'+esc(canvasFilename(n,c,i))+'" aria-label="'+esc(templateFor(c.project.template).name)+' '+canvasTypeNumber(n,c,i)+' canvasını aç"><span class="order-name">'+esc(templateFor(c.project.template).name)+' '+canvasTypeNumber(n,c,i)+'</span></button><button type="button" class="canvas-card-download" data-download-canvas="'+esc(c.id)+'" title="'+esc(canvasFilename(n,c,i))+' indir" aria-label="'+esc(templateFor(c.project.template).name)+' '+canvasTypeNumber(n,c,i)+' canvasını indir">'+downloadIcon+'</button><div class="order-actions"><button data-move-canvas="'+esc(c.id)+'" data-delta="-1" title="Yukarı taşı" aria-label="Yukarı taşı" '+(i===0?'disabled':'')+'>↑</button><button data-move-canvas="'+esc(c.id)+'" data-delta="1" title="Aşağı taşı" aria-label="Aşağı taşı" '+(i===n.canvases.length-1?'disabled':'')+'>↓</button><button data-copy-canvas="'+esc(c.id)+'" title="Çoğalt" aria-label="Çoğalt">⧉</button><button class="danger" data-remove-canvas="'+esc(c.id)+'" title="Sil" aria-label="Sil" '+(n.canvases.length===1?'disabled':'')+'>×</button></div></article>').join('');
  list.scrollTop=scroll;
  $('#canvasCount').textContent=n.canvases.length+' canvas · '+(n.canvases.findIndex(c=>c.id===activeCanvasId)+1)+'. canvas açık';
  $$('[data-open-canvas]').forEach(b=>b.onclick=()=>activateCanvas(b.dataset.openCanvas));
@@ -1764,7 +1762,6 @@ function renderCanvasList(){
  $$('[data-copy-canvas]').forEach(b=>b.onclick=()=>{activateCanvas(b.dataset.copyCanvas);createCanvas(true);});
  $$('[data-remove-canvas]').forEach(b=>b.onclick=()=>removeCanvas(b.dataset.removeCanvas));$$('[data-download-canvas]').forEach(b=>b.onclick=()=>exportCanvases(b.dataset.downloadCanvas));updateExportControls();
  let dragged=null;$$('[data-canvas]').forEach(el=>{el.ondragstart=e=>{dragged=el.dataset.canvas;e.dataTransfer.setData('text/plain',dragged);e.dataTransfer.effectAllowed='move';el.classList.add('dragging');};el.ondragover=e=>{if(!dragged||dragged===el.dataset.canvas)return;e.preventDefault();e.dataTransfer.dropEffect='move';$$('[data-canvas]').forEach(x=>x.classList.toggle('drop-order',x===el));};el.ondragleave=()=>el.classList.remove('drop-order');el.ondrop=e=>{e.preventDefault();if(dragged){reorderCanvas(dragged,el.dataset.canvas);toast('Canvas sıralaması güncellendi.');}dragged=null;};el.ondragend=()=>{dragged=null;$$('[data-canvas]').forEach(x=>x.classList.remove('dragging','drop-order'));};});
- for(const c of n.canvases){const el=document.getElementById('canvas-thumb-'+c.id),p=c.project;if(c.id===activeCanvasId&&photoImage){drawCanvasThumb(el,p,photoImage);continue;}drawCanvasThumb(el,p);if(p.template==='headline'&&p.photos.headline)imageFrom(p.photos.headline).then(im=>drawCanvasThumb(el,p,im)).catch(()=>{});}
 }
 function renderWorks(){
  const list=$('#workList'),scroll=list.scrollTop,query=($('#workSearch').value||'').trim().toLocaleLowerCase('tr-TR'),visible=news.filter(n=>!query||n.title.toLocaleLowerCase('tr-TR').includes(query));
@@ -1792,7 +1789,7 @@ function updateExportControls(){
  const batch=$('#batchExport');
  batch.disabled=!!exportJob;batch.textContent=exportJob?.all?exportJob.progress+' / '+exportJob.total+' hazırlanıyor…':'Tüm canvasları indir';
  $$('[data-download-canvas]').forEach(el=>{
-  el.disabled=!!exportJob;el.textContent=exportJob?.id===el.dataset.downloadCanvas?'Hazırlanıyor…':'↓ İndir';
+  el.disabled=!!exportJob;el.innerHTML=exportJob?.id===el.dataset.downloadCanvas?'…':downloadIcon;
  });
 }
 async function exportCanvases(id=null){
