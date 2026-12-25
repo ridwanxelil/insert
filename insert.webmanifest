@@ -1,0 +1,37 @@
+{
+  "id": "./insert.html",
+  "name": "RX Insert Studio",
+  "short_name": "RX Insert",
+  "description": "Haber içi Insert ve Flot grafiklerini düzenleme stüdyosu.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./insert.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#10192a",
+  "theme_color": "#10192a",
+  "categories": [
+    "productivity",
+    "graphics",
+    "news"
+  ],
+  "icons": [
+    {
+      "src": "./insert_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./insert_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
