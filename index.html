@@ -144,20 +144,20 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* Editorial archive: approved wording supplied by the user. No title is inferred or translated. */
-const cabinetSeedVersion='tr-people-approved-2026-12-26-r3';
+const cabinetSeedVersion='tr-people-approved-2026-12-26-r4';
 const presidentZzaTitle='REİSÊCUMHUR';
 const cabinetSeed=[
  ["erdogan","RECEP TAYYİP ERDOĞAN","SEROKKOMAR","REİSÊCUMHUR","images/kisiler/recep-tayyip-erdogan.jpg"],
  ["yilmaz","CEVDET YILMAZ","ALÎKARÊ SEROKKOMAR","","images/kisiler/cevdet-yilmaz.jpg"],
- ["gurlek","AKIN GÜRLEK","WEZÎRÊ DADÊ","","images/kisiler/akin-gurlek.jpg"],
+ ["gurlek","AKIN GÜRLEK","WEZÎRÊ EDALETÊ","","images/kisiler/akin-gurlek.jpg"],
  ["goktas","MAHİNUR ÖZDEMİR GÖKTAŞ","WEZÎRA MALBAT Û XIZMETÊN CIVAKÎ","","images/kisiler/mahinur-ozdemir-goktas.jpg"],
  ["isikhan","VEDAT IŞIKHAN","WEZÎRÊ XEBAT Û EWLEHIYA CIVAKÎ","","images/kisiler/vedat-isikhan.jpg"],
  ["kurum","MURAT KURUM","","","images/kisiler/murat-kurum.jpg"],
  ["fidan","HAKAN FİDAN","","","images/kisiler/hakan-fidan.jpg"],
  ["bayraktar","ALPARSLAN BAYRAKTAR","","","images/kisiler/alparslan-bayraktar.jpg"],
  ["bak","OSMAN AŞKIN BAK","","","images/kisiler/osman-askin-bak.png"],
- ["simsek","MEHMET ŞİMŞEK","WEZÎRÊ XAZÎNE Û DARAYIYÊ","","images/kisiler/mehmet-simsek.jpg"],
- ["ciftci","MUSTAFA ÇİFTÇİ","","","images/kisiler/mustafa-ciftci.jpg"],
+ ["simsek","MEHMET ŞİMŞEK","WEZÎRÊ XEZÎNE Û DARAYIYÊ","","images/kisiler/mehmet-simsek.jpg"],
+ ["ciftci","MUSTAFA ÇİFTÇİ","WEZÎRÊ KARÊN NAVXWEYÎ","","images/kisiler/mustafa-ciftci.jpg"],
  ["ersoy","MEHMET NURİ ERSOY","","","images/kisiler/mehmet-nuri-ersoy.png"],
  ["tekin","YUSUF TEKİN","","","images/kisiler/yusuf-tekin.jpg"],
  ["guler","YAŞAR GÜLER","","","images/kisiler/yasar-guler.jpg"],
@@ -169,14 +169,14 @@ const cabinetSeed=[
  ["duran","BURHANETTİN DURAN","SEROKÊ RAGIHANDINÊ","","images/kisiler/burhanettin-duran.jpg"],
  ["arpagus","SAFİ ARPAGUŞ","","","images/kisiler/anonim-erkek.svg"],
  ["kalin","İBRAHİM KALIN","SEROKÊ TEŞKÎLATA SALOXGERIYA NETEWEYÎ","","images/kisiler/ibrahim-kalin.jpg"],
- ["tunc","YILMAZ TUNÇ","WEZÎRÊ EDALETÊ","","images/kisiler/yilmaz-tunc.png"],
+ ["tunc","YILMAZ TUNÇ","","","images/kisiler/yilmaz-tunc.png"],
  ["bahceli","DEVLET BAHÇELİ","SEROKÊ GIŞTÎ YÊ MHP’Ê","","images/kisiler/devlet-bahceli.png"],
  ["karahan","FATİH KARAHAN","SEROKÊ BANKA NAVENDÎ","","images/kisiler/fatih-karahan.png"],
  ["kurtulmus","NUMAN KURTULMUŞ","SEROKÊ MECLISÊ","","images/kisiler/numan-kurtulmus.jpg"],
  ["celik","ÖMER ÇELİK","BERDEVKÊ AK PARTİYÊ","","images/kisiler/omer-celik.png"],
  ["sobaci","MEHMET ZAHİD SOBACI","MIDÛRÊ GIŞTÎ YÊ TRTÊ","","images/kisiler/mehmet-zahid-sobaci.png"],
  ["trump","DONALD TRUMP","SEROKÊ EMERÎKAYÊ","","images/kisiler/donald-trump.jpg"],
- ["yerlikaya","ALİ YERLİKAYA","WEZÎRÊ KARÊN NAVXWEYÎ","","images/kisiler/ali-yerlikaya.png"],
+ ["yerlikaya","ALİ YERLİKAYA","","","images/kisiler/ali-yerlikaya.png"],
  ["portrait-ali-erbas","ALİ ERBAŞ","","","images/kisiler/ali-erbas.jpg"],
  ["portrait-bendevi-palandoken","BENDEVİ PALANDÖKEN","","","images/kisiler/bendevi-palandoken.jpg"],
  ["portrait-efkan-ala","EFKAN ALA","","","images/kisiler/efkan-ala.png"],
@@ -1481,6 +1481,14 @@ function mergePortraitSeeds(existing,includeAll=false){
  return result;
 }
 function migrateApprovedPeople(existing,previousVersion){
+ // r3 → r4: yalnız değişmemiş eski unvanlar güncellenir; silinen kişiler geri eklenmez.
+ if(previousVersion==='tr-people-approved-2026-12-26-r3'){
+  const fixes={'cabinet-tr-gurlek':['WEZÎRÊ DADÊ','WEZÎRÊ EDALETÊ'],'cabinet-tr-simsek':['WEZÎRÊ XAZÎNE Û DARAYIYÊ','WEZÎRÊ XEZÎNE Û DARAYIYÊ'],'cabinet-tr-ciftci':['','WEZÎRÊ KARÊN NAVXWEYÎ'],'cabinet-tr-tunc':['WEZÎRÊ EDALETÊ',''],'cabinet-tr-yerlikaya':['WEZÎRÊ KARÊN NAVXWEYÎ','']};
+  return existing.map(p=>{
+   const seed=cabinetSeed.find(x=>personNameKey(x.name)===personNameKey(p.name)),f=seed&&fixes[seed.id];
+   return f&&String(p.ku??'')===f[0]?{...p,ku:f[1]}:p;
+  });
+ }
  return mergePortraitSeeds(existing,!previousVersion);
 }
 function mergeCabinet(){
