@@ -4,6 +4,21 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RX Insert Studio</title><meta name="description" content="Telefon ve tablet ekranlarına uyarlanmış haber içi grafik stüdyosu">
 <link rel="stylesheet" href="./insert_style.css">
+<style>
+/* Kompakt canvas listesi: önizlemesiz kart + iki yarılı ekleme satırı */
+#canvasList .order-card{display:grid;grid-template-columns:minmax(0,1fr) 28px;grid-template-rows:auto auto;gap:3px 4px;padding:4px;align-items:center}
+#canvasList .order-info{grid-column:1;grid-row:1;height:auto;min-height:26px;justify-content:center;padding:2px 5px}
+#canvasList .order-info .order-name{align-self:stretch;white-space:nowrap;font-size:12px;font-weight:650}
+#canvasList .canvas-card-download{grid-column:2;grid-row:1;width:28px;min-height:26px;padding:0;display:grid;place-items:center}
+#canvasList .order-actions{grid-column:1/-1;grid-row:2;margin:0}
+.add-canvas-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex:none;padding:0 1px}
+.add-canvas-row .new-work{min-width:0;min-height:28px;padding:6px 4px;font-size:12px;white-space:nowrap}
+body.mobile-mode #canvasList .order-card{grid-template-columns:minmax(0,1fr) 40px}
+body.mobile-mode #canvasList .canvas-card-download{width:40px;min-height:38px}
+body.mobile-mode #canvasList .order-info{min-height:38px}
+body.mobile-mode .add-canvas-row .new-work{min-height:40px}
+body.mobile-mode #canvasList.order-list{flex:0 1 auto}
+</style>
 <meta name="theme-color" content="#10192a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
