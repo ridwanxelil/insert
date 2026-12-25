@@ -1648,6 +1648,18 @@ async function pickPersonPhoto(file){
  catch(e){if(token===personPhotoToken)$('#personPhotoStatus').textContent=e.message;}
  finally{if(token===personPhotoToken){personLoading=false;updatePersonPhotoPreview();}}
 }
+// Ctrl+V / Cmd+V: panodaki görsel açık pencereye veya Insert fotoğraf alanına eklenir.
+document.addEventListener('paste',e=>{
+ const data=e.clipboardData;if(!data)return;
+ const file=[...data.items].find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile();
+ if(!file)return;
+ // Metin alanında metin de varsa olağan metin yapıştırma korunur.
+ if(data.getData('text/plain')&&e.target.closest?.('input,textarea,[contenteditable]'))return;
+ const open=document.querySelector('dialog[open]');
+ if(open?.id==='personDialog'){e.preventDefault();pickPersonPhoto(file);}
+ else if(open?.id==='institutionDialog'){e.preventDefault();pickInstitutionPhoto(file);}
+ else if(!open&&state.template==='headline'){e.preventDefault();upload(file);}
+});
 function commitPerson(){
  if(personLoading)return false;
  const {url,error,field}=readPhotoLinkFields('person');
