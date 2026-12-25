@@ -5,7 +5,7 @@
   "description": "Haber içi Insert ve Flot grafiklerini düzenleme stüdyosu.",
   "lang": "tr",
   "dir": "ltr",
-  "start_url": "./insert.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": [

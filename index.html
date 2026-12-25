@@ -938,7 +938,7 @@ function compactRange(key,label,value,min,max,step,unit){
 function compactChoices(key,value,options){
  return '<div class="writing-choices" role="group">'+options.map(([v,label,title,icon])=>'<button type="button" class="writing-choice '+(String(value)===String(v)?'active':'')+'" data-style-choice="'+key+'" data-value="'+v+'" aria-pressed="'+(String(value)===String(v))+'" title="'+esc(title||label)+'" aria-label="'+esc(title||label)+'">'+(icon?'<span aria-hidden="true" class="align-glyph '+icon+'"><i></i><i></i><i></i></span>':esc(label))+'</button>').join('')+'</div>';
 }
-function defaultBandGap(s){const rowH=Math.max(123,Math.ceil(Math.max(s.headingSize,s.roleSize)*1.25+12)*2)/2;return Math.round(clamp(rowH-(s.headingSize+s.roleSize)*.6-9,0,80));}
+function defaultBandGap(){return 0;}
 function writingCard(field,title,t){
  const s=style(),f=fontStyle(s,field),key=field+'Size',isBody=field==='body',isRole=field==='role',multi=isBody||t.kind==='alpha';
  const fontSelect='<select aria-label="'+esc(title)+' fontu" data-style="'+field+'Font">'+proFontNames.map(v=>'<option value="'+esc(v)+'" '+(v===f.font?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>';
@@ -1101,7 +1101,7 @@ async function downloadBlob(blob,name,target=null){
 $('#chooseDownloadFolder').onclick=chooseDownloadFolder;
 $('#clearDownloadFolder').onclick=clearDownloadFolder;
 restoreDownloadFolder();
-// Only HTTPS references are saved. No third-party proxy, credentials, or Base64 copy of linked images.
+// Only HTTPS references are saved. Direct links are tried first; wsrv.nl is the fallback. No credentials or Base64 copy of linked images.
 function imageLink(value){
  if(typeof value!=='string'||value.length>4096)return '';
  const raw=value.trim();if(!raw)return '';
@@ -1176,7 +1176,8 @@ function bindPhotoLinkFields(kind,change){
 }
 function imageCandidates(src){
  const link=imageLink(src);if(!link)return [];
- const u=new URL(link),id=driveFileId(u);if(!id)return [link];
+ const u=new URL(link),id=driveFileId(u);// İzin (CORS) vermeyen sunucular için yedek: görsel adresi wsrv.nl aracı servisine gönderilir.
+ if(!id)return [link,'https://wsrv.nl/?url='+encodeURIComponent(link)+'&w=2200&we'];
  const key=u.searchParams.get('resourcekey'),extra=key?'&resourcekey='+encodeURIComponent(key):'',encoded=encodeURIComponent(id);
  // Drive share pages are HTML; try its public image/content endpoints instead.
  const candidates=[
