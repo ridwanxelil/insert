@@ -18,6 +18,21 @@ body.mobile-mode #canvasList .canvas-card-download{width:40px;min-height:38px}
 body.mobile-mode #canvasList .order-info{min-height:38px}
 body.mobile-mode .add-canvas-row .new-work{min-height:40px}
 body.mobile-mode #canvasList.order-list{flex:0 1 auto}
+/* Mobil sadeleştirme: yalnız .mobile-mode, masaüstü değişmez */
+body.mobile-mode .workspace-toolbar{display:none}
+body.mobile-mode .topline{display:none}
+body.mobile-mode .brand{flex:none}
+body.mobile-mode .brand>div:not(.brandmark){display:none}
+body.mobile-mode .topbar>.title-editor{flex:1 1 auto;min-width:0}
+body.mobile-mode .topbar>.title-editor #projectName{width:100%;min-width:0}
+body.mobile-mode .workbar-actions,
+body.mobile-mode .canvasbar .order-header,
+body.mobile-mode .peoplebar>:not(#peopleSearch):not(#peopleList){display:none!important}
+body.mobile-mode #mobileViewActions .history-tools{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+body.mobile-mode #mobileViewActions #undoBtn::after{content:" Geri al"}
+body.mobile-mode #mobileViewActions #redoBtn::after{content:" İleri al"}
+body.mobile-mode .mobile-navigation{padding-bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 20px))}
+@media (pointer:coarse){body.mobile-mode[data-view="auto"] #studioShell{position:fixed;inset:0;height:auto}}
 </style>
 <meta name="theme-color" content="#10192a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1915,5 +1930,24 @@ initMobileStudio();
 
 </script>
 <script src="./insert_pwa.js"></script>
+<script>
+/* Mobilde haber adı üst çubuğa; geri al, ileri al ve çıktı ⋯ menüsüne taşınır. */
+(()=>{
+ const items=[['.title-editor',el=>document.querySelector('.topbar .brand').after(el)],
+  ['.history-tools',el=>document.getElementById('mobileViewActions').append(el)],
+  ['#outputPreview',el=>document.getElementById('mobileViewActions').append(el)]]
+  .map(([selector,move])=>{const el=document.querySelector(selector),anchor=document.createComment(selector);el.before(anchor);return {el,anchor,move,moved:false};});
+ function place(){
+  const mobile=document.body.classList.contains('mobile-mode');
+  for(const item of items){
+   if(mobile===item.moved)continue;
+   if(mobile)item.move(item.el);else item.anchor.after(item.el);
+   item.moved=mobile;
+  }
+ }
+ new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['class']});
+ place();
+})();
+</script>
 </body>
 </html>

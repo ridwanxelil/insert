@@ -5,7 +5,7 @@
 'use strict';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='rx-insert:'+encodeURIComponent(SCOPE.href)+':';
-const SHELL_CACHE=CACHE_PREFIX+'shell-68467f417378';
+const SHELL_CACHE=CACHE_PREFIX+'shell-aa09a64a9c4b';
 const PORTRAIT_CACHE=CACHE_PREFIX+'portraits-v1';
 const FONT_CACHE=CACHE_PREFIX+'fonts-v1';
 const FILES=["index.html","insert_style.css","insert_pwa.js","insert.webmanifest","insert_icon_192.png","insert_icon_512.png"];
