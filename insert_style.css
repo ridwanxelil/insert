@@ -737,3 +737,5 @@ body.mobile-mode #mobileViewActions #undoBtn::after{content:" Geri al"}
 body.mobile-mode #mobileViewActions #redoBtn::after{content:" İleri al"}
 body.mobile-mode .mobile-navigation{padding-bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 20px))}
 @media (pointer:coarse){body.mobile-mode[data-view="auto"] #studioShell{position:fixed;inset:0;height:auto}}
+.split-new .new-work:last-child:nth-child(odd){grid-column:1/-1}
+body:not(.mobile-mode) .canvasbar .split-new .new-work{font-size:11px;padding:4px 0;letter-spacing:-.2px}
