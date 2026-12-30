@@ -739,3 +739,8 @@ body.mobile-mode .mobile-navigation{padding-bottom:max(2px,calc(env(safe-area-in
 @media (pointer:coarse){body.mobile-mode[data-view="auto"] #studioShell{position:fixed;inset:0;height:auto}}
 .split-new .new-work:last-child:nth-child(odd){grid-column:1/-1}
 body:not(.mobile-mode) .canvasbar .split-new .new-work{font-size:11px;padding:4px 0;letter-spacing:-.2px}
+/* Çiftler tek düğme gibi: ortada tek çizgi (İnsert|Flot, Sağ|Sol Band) */
+.split-new{column-gap:0;row-gap:4px}
+.split-new .new-work:nth-child(odd){border-radius:7px 0 0 7px}
+.split-new .new-work:nth-child(even){border-left:0;border-radius:0 7px 7px 0}
+.split-new .new-work:last-child:nth-child(odd){border-radius:7px}
