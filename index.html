@@ -122,7 +122,7 @@
   <section class="settings-section"><h3>Kurumsal şablonlar</h3><p class="muted">Yazı ve tasarım ayarlarını yeni haber ve canvaslar için saklayın. Metin ve fotoğraflar dahil edilmez.</p><div id="defaultList"></div><button class="quiet wide" id="saveDefaultInSettings">Aktif şablonun ayarlarını kaydet</button></section>
   <section class="settings-section"><h3>Yayın kontrolü</h3><label class="check"><input type="checkbox" data-pub="enabled"> İndirmeden önce uyarıları göster</label><label class="check"><input type="checkbox" data-pub="photo"> Eksik fotoğrafı kontrol et</label><label class="check"><input type="checkbox" data-pub="title"> Boş başlığı kontrol et</label><label class="check"><input type="checkbox" data-pub="body"> Boş metni kontrol et</label><label class="check"><input type="checkbox" data-pub="overflow"> Metin taşmasını kontrol et</label><label class="check"><input type="checkbox" data-pub="reduced"> Otomatik küçültmeyi bildir</label><label class="check"><input type="checkbox" data-pub="safe"> Güvenli alanı kontrol et</label><label>Güvenli kenar payı<select data-pub="margin"><option value="5">%5</option><option value="7.5">%7,5</option><option value="10">%10</option></select></label></section>
   <section class="settings-section"><h3>Tam yedek</h3><p class="muted">Haberler, canvaslar, kişiler, fotoğraflar ve tüm ayarlar tek JSON dosyasına kaydedilir.</p><div class="backup-actions"><button id="backupAll" class="primary">Tam yedek indir</button><button id="restoreAll" class="quiet">Yedeği geri yükle</button><input id="backupInput" type="file" accept=".json,application/json" hidden></div></section>
-  <section class="settings-section"><h3>İndirme klasörü</h3><p class="muted">Varsayılan hedef: <strong>H:\SES\KURDİ TEMİZ SES</strong></p><p id="downloadFolderStatus" class="muted" role="status">Klasör seçimini kontrol ediyor…</p><div class="backup-actions"><button type="button" id="chooseDownloadFolder" class="primary">Klasör seç</button><button type="button" id="clearDownloadFolder" class="quiet" hidden>Tarayıcı varsayılanı</button></div></section>
+  <section class="settings-section"><h3>Kayıt klasörü</h3><p class="muted">Önerilen hedef: <strong>H:\SES\KURDİ TEMİZ SES</strong></p><p id="downloadFolderStatus" class="muted" role="status">Klasör seçimini kontrol ediyor…</p><div class="backup-actions"><button type="button" id="chooseDownloadFolder" class="primary">Klasör seç / değiştir</button><button type="button" id="clearDownloadFolder" class="quiet" hidden>Klasör bağlantısını kaldır</button></div></section>
   <section class="settings-section"><h3>Uygulama / PWA</h3><p id="pwaStatus" class="muted" role="status" aria-live="polite">Kurulum durumu kontrol ediliyor…</p><p id="pwaInstallHelp" class="muted"></p><button type="button" id="pwaInstallBtn" class="primary wide" hidden>Uygulamayı yükle</button></section>
   <section class="settings-section"><h3>Hızlı kullanım</h3><ul class="quick-guide"><li>Şablona tıklayarak yeni canvas ekle; metni doğrudan grafik üzerinde düzenle.</li><li>Fotoğrafı sürükle ve tekerlekle yakınlaştır; fotoğraf ile metin arasındaki tutamacı yatay sürükleyerek genişliği değiştir.</li><li>Kişi adına tıklayınca Kurmancî, Z satırına tıklayınca Zazakî unvanı aktarılır.</li><li>Çıktı ile gerçek görseli kontrol et. İnsert JPG, Flot şeffaf PNG olarak ayrı dosyalara indirilir.</li></ul></section><section class="settings-section"><h3>Klavye kısayolları</h3><dl class="shortcut-list"><dt>Geri al</dt><dd>Ctrl / ⌘ + Z</dd><dt>İleri al</dt><dd>Ctrl + Y / Ctrl-Shift + Z</dd><dt>Önceki canvas</dt><dd>Alt + PageUp</dd><dt>Sonraki canvas</dt><dd>Alt + PageDown</dd></dl></section>
  </div><div class="pro-dialog-footer"><button class="primary" data-close-dialog="settingsDialog">Tamam</button></div>
@@ -131,20 +131,20 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* Editorial archive: approved wording supplied by the user. No title is inferred or translated. */
-const cabinetSeedVersion='tr-people-approved-2026-12-26-r4';
+const cabinetSeedVersion='tr-people-approved-2026-12-30-r5';
 const presidentZzaTitle='REİSÊCUMHUR';
 const cabinetSeed=[
  ["erdogan","RECEP TAYYİP ERDOĞAN","SEROKKOMAR","REİSÊCUMHUR","images/kisiler/recep-tayyip-erdogan.jpg"],
- ["yilmaz","CEVDET YILMAZ","ALÎKARÊ SEROKKOMAR","","images/kisiler/cevdet-yilmaz.jpg"],
- ["gurlek","AKIN GÜRLEK","WEZÎRÊ EDALETÊ","","images/kisiler/akin-gurlek.jpg"],
+ ["yilmaz","CEVDET YILMAZ","ALÎKARÊ SEROKKOMAR","PAŞTMIRÊ REISÊCUMHUR","images/kisiler/cevdet-yilmaz.jpg"],
+ ["gurlek","AKIN GÜRLEK","WEZÎRÊ DADÊ","","images/kisiler/akin-gurlek.jpg"],
  ["goktas","MAHİNUR ÖZDEMİR GÖKTAŞ","WEZÎRA MALBAT Û XIZMETÊN CIVAKÎ","","images/kisiler/mahinur-ozdemir-goktas.jpg"],
- ["isikhan","VEDAT IŞIKHAN","WEZÎRÊ XEBAT Û EWLEHIYA CIVAKÎ","","images/kisiler/vedat-isikhan.jpg"],
+ ["isikhan","VEDAT IŞIKHAN","WEZÎRÊ XEBAT Û EWLEHIYA CIVAKÎ","WEZIRÊ XEBAT U PAWITIŞO SOSYAL","images/kisiler/vedat-isikhan.jpg"],
  ["kurum","MURAT KURUM","","","images/kisiler/murat-kurum.jpg"],
  ["fidan","HAKAN FİDAN","","","images/kisiler/hakan-fidan.jpg"],
  ["bayraktar","ALPARSLAN BAYRAKTAR","","","images/kisiler/alparslan-bayraktar.jpg"],
  ["bak","OSMAN AŞKIN BAK","","","images/kisiler/osman-askin-bak.png"],
- ["simsek","MEHMET ŞİMŞEK","WEZÎRÊ XEZÎNE Û DARAYIYÊ","","images/kisiler/mehmet-simsek.jpg"],
- ["ciftci","MUSTAFA ÇİFTÇİ","WEZÎRÊ KARÊN NAVXWEYÎ","","images/kisiler/mustafa-ciftci.jpg"],
+ ["simsek","MEHMET ŞİMŞEK","WEZÎRÊ XAZÎNE Û DARAYIYÊ","","images/kisiler/mehmet-simsek.jpg"],
+ ["ciftci","MUSTAFA ÇİFTÇİ","WEZÎRÊ KARÊN NAVXWEYÎ","WEZIRÊ KARÊZERRE","images/kisiler/mustafa-ciftci.jpg"],
  ["ersoy","MEHMET NURİ ERSOY","","","images/kisiler/mehmet-nuri-ersoy.png"],
  ["tekin","YUSUF TEKİN","","","images/kisiler/yusuf-tekin.jpg"],
  ["guler","YAŞAR GÜLER","","","images/kisiler/yasar-guler.jpg"],
@@ -153,10 +153,10 @@ const cabinetSeed=[
  ["yumakli","İBRAHİM YUMAKLI","","","images/kisiler/ibrahim-yumakli.jpg"],
  ["bolat","ÖMER BOLAT","","","images/kisiler/omer-bolat.jpg"],
  ["uraloglu","ABDULKADİR URALOĞLU","","","images/kisiler/abdulkadir-uraloglu.jpg"],
- ["duran","BURHANETTİN DURAN","SEROKÊ RAGIHANDINÊ","","images/kisiler/burhanettin-duran.jpg"],
+ ["duran","BURHANETTİN DURAN","SEROKÊ RAGIHANDINÊ","SEREYÊ MUXABERAT","images/kisiler/burhanettin-duran.jpg"],
  ["arpagus","SAFİ ARPAGUŞ","","","images/kisiler/anonim-erkek.svg"],
  ["kalin","İBRAHİM KALIN","SEROKÊ TEŞKÎLATA SALOXGERIYA NETEWEYÎ","","images/kisiler/ibrahim-kalin.jpg"],
- ["tunc","YILMAZ TUNÇ","","","images/kisiler/yilmaz-tunc.png"],
+ ["tunc","YILMAZ TUNÇ","WEZÎRÊ EDALETÊ","","images/kisiler/yilmaz-tunc.png"],
  ["bahceli","DEVLET BAHÇELİ","SEROKÊ GIŞTÎ YÊ MHP’Ê","","images/kisiler/devlet-bahceli.png"],
  ["karahan","FATİH KARAHAN","SEROKÊ BANKA NAVENDÎ","","images/kisiler/fatih-karahan.png"],
  ["kurtulmus","NUMAN KURTULMUŞ","SEROKÊ MECLISÊ","","images/kisiler/numan-kurtulmus.jpg"],
@@ -699,8 +699,8 @@ const PHOTO_TONE_DEFAULTS={brightness:100,contrast:100,saturation:100,tint:'#000
 const templates=[
  {id:'headline',name:'İnsert',desc:'Fotoğraf + başlık / ad + unvan',kind:'full',extension:'jpg',mime:'image/jpeg'},
  {id:'list',name:'Flot',desc:'Başlık + tek metin alanı',kind:'alpha',extension:'png',mime:'image/png'},
- {id:'bandRight',name:'Sağ Band',desc:'Ad + unvan bandı',kind:'band',extension:'png',mime:'image/png'},
  {id:'bandLeft',name:'Sol Band',desc:'Ad + unvan bandı',kind:'band',extension:'png',mime:'image/png'},
+ {id:'bandRight',name:'Sağ Band',desc:'Ad + unvan bandı',kind:'band',extension:'png',mime:'image/png'},
  {id:'subtitle',name:'Altyazı',desc:'Ortalı altyazı bandı',kind:'sub',extension:'png',mime:'image/png'}
 ];
 // altyazı.png (1920×1080) ölçüleri. Her satırın bandı yazıya göre genişler; yeni satır alta eklenir.
@@ -1057,7 +1057,7 @@ async function renderDownloadFolder(message=''){
  choose.hidden=!folderPickerSupported;clear.hidden=!dir;
  if(message){status.textContent=message;return;}
  if(!folderPickerSupported){status.textContent='Bu tarayıcı klasör seçimini desteklemiyor. Tarayıcının İndirilenler ayarından hedef klasörü belirleyebilirsiniz.';return;}
- if(!dir){status.textContent='İlk kullanımda '+preferredDownloadPath+' klasörünü seçin. Sonraki indirmelerde bu klasör kullanılacaktır.';return;}
+ if(!dir){status.textContent='İlk kullanımda '+preferredDownloadPath+' klasörünü seçin. Değiştirene kadar tüm kayıtlar yalnız oraya gider.';return;}
  let permission='prompt';try{permission=await dir.queryPermission({mode:'readwrite'});}catch(error){}
  if(folderRevision!==revision)return;
  status.textContent=permission==='granted'?'Seçili klasör: '+dir.name+' · Hazır':'Seçili klasör: '+dir.name+' · Yazma izni gerekebilir.';
@@ -1065,7 +1065,7 @@ async function renderDownloadFolder(message=''){
 async function restoreDownloadFolder(){
  const revision=folderRevision;
  if(folderPickerSupported){try{const dir=await folderStore('read');if(folderRevision===revision&&dir?.kind==='directory')downloadDirectory=dir;}catch(error){}}
- if(folderRevision===revision)renderDownloadFolder();
+ if(folderRevision===revision){renderDownloadFolder();scheduleFolderSync();}
 }
 async function chooseDownloadFolder(){
  const revision=++folderRevision;
@@ -1073,7 +1073,7 @@ async function chooseDownloadFolder(){
   const options={id:'rx-insert-output',mode:'readwrite',startIn:downloadDirectory||'downloads'};
   const dir=await window.showDirectoryPicker(options);
   if(folderRevision!==revision)return;
-  downloadDirectory=dir;
+  downloadDirectory=dir;folderBackedUp.clear();folderTableKey='';scheduleFolderSync();
   try{await folderStore('save',dir);renderDownloadFolder();toast('İndirme klasörü kaydedildi: '+dir.name);}
   catch(error){renderDownloadFolder('Seçili klasör: '+dir.name+' · Bu oturum için hazır; kalıcı kayıt yapılamadı.');toast('Klasör bu oturum için seçildi.');}
  }catch(error){if(error.name==='AbortError'){renderDownloadFolder();return;}renderDownloadFolder('Klasör seçilemedi. '+preferredDownloadPath+' klasörüne erişimi kontrol edin.');}
@@ -1091,9 +1091,43 @@ async function prepareDownloadDirectory(){
   const options={mode:'readwrite'};let access=await dir.queryPermission(options);
   if(access==='prompt'&&navigator.userActivation?.isActive!==false)access=await dir.requestPermission(options);
   renderDownloadFolder();
-  return access==='granted'?dir:null;
- }catch(error){renderDownloadFolder('Klasör izni alınamadı; tarayıcının normal indirme yöntemi kullanılacak.');return null;}
+  if(access==='granted'){scheduleFolderSync();return dir;}
+ }catch(error){}
+ return 'blocked';
 }
+function folderError(){return Object.assign(Error('Kayıt klasörüne yazılamadı. Ayarlardan izin verin veya klasörü yeniden seçin.'),{folder:true});}
+window.addEventListener('unhandledrejection',e=>{if(e.reason?.folder){e.preventDefault();toast(e.reason.message);}});
+// Seçili klasöre otomatik kayıt: tam yedek (JSON) ve kişi/kurum listesi (Excel).
+let folderSyncTimer,folderTableKey='';
+const folderBackedUp=new Set();
+async function writeRecordFile(dir,name,blob){
+ // Klasörde önceden bulunan dosya, üzerine yazılmadan önce bir kez ayrıca saklanır.
+ if(!folderBackedUp.has(name)){
+  try{const old=await (await dir.getFileHandle(name)).getFile(),dot=name.lastIndexOf('.');
+   await writeUniqueDownload(dir,old,name.slice(0,dot)+' (önceki '+new Date().toLocaleDateString('sv-SE')+')'+name.slice(dot));
+  }catch(error){if(error.name!=='NotFoundError')throw error;}
+  folderBackedUp.add(name);
+ }
+ const writer=await (await dir.getFileHandle(name,{create:true})).createWritable();
+ try{await writer.write(blob);await writer.close();}catch(error){try{await writer.abort();}catch(_){}throw error;}
+}
+function scheduleFolderSync(){
+ if(!downloadDirectory)return;
+ clearTimeout(folderSyncTimer);folderSyncTimer=setTimeout(()=>{folderWriteQueue=folderWriteQueue.then(syncRecordFolder);},1500);
+}
+async function syncRecordFolder(){
+ const dir=downloadDirectory;if(!dir||!workspaceInitialized)return;
+ try{
+  if(await dir.queryPermission({mode:'readwrite'})!=='granted'){$('#saveStatus').textContent='Klasör izni için dokunun';return;}
+  const data={...collectionSnapshot(),kind:'rx-insert-backup',backupVersion:1,exportedAt:new Date().toISOString()};
+  await writeRecordFile(dir,'RX-Insert-Kayitlar.json',new Blob([JSON.stringify(data)],{type:'application/json'}));
+  const rows=clone(registryRows()),key=JSON.stringify(rows);
+  if(key!==folderTableKey){await writeRecordFile(dir,'RX Insert Studio - Kayitlar.xlsx',await exportPeopleXlsx(rows));folderTableKey=key;}
+  $('#saveStatus').textContent='Klasöre kaydedildi';
+ }catch(error){console.warn('RX Insert folder sync:',error);$('#saveStatus').textContent='Klasöre yazılamadı';}
+}
+// Tarayıcı yeniden açıldığında izin yalnız bir kullanıcı dokunuşuyla yenilenebilir.
+document.addEventListener('click',()=>{if(downloadDirectory)prepareDownloadDirectory();},{once:true,capture:true});
 async function writeUniqueDownload(dir,blob,name){
  const dot=name.lastIndexOf('.'),stem=dot>0?name.slice(0,dot):name,ext=dot>0?name.slice(dot):'';
  // Match familiar browser behavior: never replace an existing exported file.
@@ -1110,10 +1144,11 @@ async function writeUniqueDownload(dir,blob,name){
 }
 async function downloadBlob(blob,name,target=null){
  if(target){
+  if(target==='blocked')throw folderError();
   const task=folderWriteQueue.then(()=>writeUniqueDownload(target,blob,name));
   folderWriteQueue=task.catch(()=>{});
-  try{const actual=await task;return {saved:true,name:actual};}
-  catch(error){console.warn('RX Insert folder export:',error);renderDownloadFolder('Klasöre yazılamadı; tarayıcının normal indirme yöntemi kullanılıyor.');}
+  try{return {saved:true,name:await task};}
+  catch(error){console.warn('RX Insert folder export:',error);throw folderError();}
  }
  browserDownloadBlob(blob,name);return {saved:false,name};
 }
@@ -1444,6 +1479,7 @@ async function saveWorkCollection(){
  const payload=collectionSnapshot();
  try{const db=await openWorkDB();await new Promise((resolve,reject)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(payload,'collection');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});$('#saveStatus').textContent='Yerel kayıt tamam';}
  catch(e){try{localStorage.setItem('rx-insert-works-v1',JSON.stringify(payload));$('#saveStatus').textContent='Yerel kayıt tamam';}catch(err){$('#saveStatus').textContent='Dosya olarak kaydet';}}
+ scheduleFolderSync();
 }
 // The people archive is shared across all news, but canvas values are independent copies.
 function safePersonPhoto(value){return photoReference(value)||(typeof value==='string'&&/^data:image\/(?:png|jpe?g|webp|gif|avif);base64,[a-z0-9+/=\s]+$/i.test(value)?value:'');}
@@ -1500,16 +1536,25 @@ function mergePortraitSeeds(existing,includeAll=false){
  }
  return result;
 }
+// r5 (30.12.2026 Excel): yalnız boş ya da eski varsayılan kalan unvanlar güncellenir.
+function applyExcelEdits(list){
+ const edits={yilmaz:['zza',''],gurlek:['ku','WEZÎRÊ EDALETÊ'],isikhan:['zza',''],simsek:['ku','WEZÎRÊ XEZÎNE Û DARAYIYÊ'],ciftci:['zza',''],duran:['zza',''],tunc:['ku','']};
+ return list.map(p=>{
+  const seed=cabinetSeed.find(x=>personNameKey(x.name)===personNameKey(p.name)),e=seed&&edits[seed.id.replace('cabinet-tr-','')];
+  return e&&['',e[1]].includes(String(p[e[0]]??''))?{...p,[e[0]]:seed[e[0]]}:p;
+ });
+}
 function migrateApprovedPeople(existing,previousVersion){
+ if(previousVersion==='tr-people-approved-2026-12-26-r4')return applyExcelEdits(existing);
  // r3 → r4: yalnız değişmemiş eski unvanlar güncellenir; silinen kişiler geri eklenmez.
  if(previousVersion==='tr-people-approved-2026-12-26-r3'){
   const fixes={'cabinet-tr-gurlek':['WEZÎRÊ DADÊ','WEZÎRÊ EDALETÊ'],'cabinet-tr-simsek':['WEZÎRÊ XAZÎNE Û DARAYIYÊ','WEZÎRÊ XEZÎNE Û DARAYIYÊ'],'cabinet-tr-ciftci':['','WEZÎRÊ KARÊN NAVXWEYÎ'],'cabinet-tr-tunc':['WEZÎRÊ EDALETÊ',''],'cabinet-tr-yerlikaya':['WEZÎRÊ KARÊN NAVXWEYÎ','']};
-  return existing.map(p=>{
+  return applyExcelEdits(existing.map(p=>{
    const seed=cabinetSeed.find(x=>personNameKey(x.name)===personNameKey(p.name)),f=seed&&fixes[seed.id];
    return f&&String(p.ku??'')===f[0]?{...p,ku:f[1]}:p;
-  });
+  }));
  }
- return mergePortraitSeeds(existing,!previousVersion);
+ return applyExcelEdits(mergePortraitSeeds(existing,!previousVersion));
 }
 function mergeCabinet(){
  const before=people.length;people=mergePortraitSeeds(people,true);
