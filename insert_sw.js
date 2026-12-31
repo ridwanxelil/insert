@@ -5,10 +5,10 @@
 'use strict';
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='rx-insert:'+encodeURIComponent(SCOPE.href)+':';
-const SHELL_CACHE=CACHE_PREFIX+'shell-r5-20261230c';
+const SHELL_CACHE=CACHE_PREFIX+'shell-r9-external-records';
 const PORTRAIT_CACHE=CACHE_PREFIX+'portraits-v1';
 const FONT_CACHE=CACHE_PREFIX+'fonts-v1';
-const FILES=["index.html","insert_style.css","insert_pwa.js","insert.webmanifest","insert_icon_192.png","insert_icon_512.png"];
+const FILES=["index.html","insert_data.js","insert_style.css","insert_pwa.js","insert.webmanifest","insert_icon_192.png","insert_icon_512.png"];
 const MINISTRY_LOGOS=["images/logos/bakanliklar/adalet-bakanligi.svg","images/logos/bakanliklar/aile-ve-sosyal-hizmetler-bakanligi.svg","images/logos/bakanliklar/calisma-ve-sosyal-guvenlik-bakanligi.svg","images/logos/bakanliklar/cevre-sehircilik-ve-iklim-degisikligi-bakanligi.svg","images/logos/bakanliklar/disisleri-bakanligi.svg","images/logos/bakanliklar/enerji-ve-tabii-kaynaklar-bakanligi.svg","images/logos/bakanliklar/genclik-ve-spor-bakanligi.svg","images/logos/bakanliklar/hazine-ve-maliye-bakanligi.svg","images/logos/bakanliklar/icisleri-bakanligi.svg","images/logos/bakanliklar/kultur-ve-turizm-bakanligi.svg","images/logos/bakanliklar/milli-egitim-bakanligi.svg","images/logos/bakanliklar/milli-savunma-bakanligi.svg","images/logos/bakanliklar/saglik-bakanligi.svg","images/logos/bakanliklar/sanayi-ve-teknoloji-bakanligi.svg","images/logos/bakanliklar/tarim-ve-orman-bakanligi.svg","images/logos/bakanliklar/ticaret-bakanligi.svg","images/logos/bakanliklar/ulastirma-ve-altyapi-bakanligi.svg"];
 const ANONYMOUS_SVG=["images/kisiler/anonim-erkek.svg","images/kisiler/anonim-kadin.svg"];
 const ASSET_URLS=new Set([...FILES,...MINISTRY_LOGOS,...ANONYMOUS_SVG].map(name=>new URL(name,SCOPE).href));
@@ -62,6 +62,7 @@ self.addEventListener('fetch',event=>{
  const canonical=new URL(url.pathname,url.origin).href;
  // Klasör adresi (./) çevrimdışı da index.html açar.
  if(canonical===SCOPE.href){event.respondWith(appResponse(request,new URL('index.html',SCOPE).href));return;}
+ if(canonical===new URL("insert_data.js",SCOPE).href){event.respondWith(appResponse(new Request(request,{cache:"no-store"}),canonical));return;}
  if(ASSET_URLS.has(canonical)){
   event.respondWith(appResponse(request,canonical));
   return;
